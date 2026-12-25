@@ -2,7 +2,6 @@
 
 import { useLocale } from '@/locales/useLocale';
 import { useRouter } from 'next/navigation';
-import React from 'react';
 
 export function Logout() {
   const router = useRouter();

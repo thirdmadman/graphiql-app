@@ -5,7 +5,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { ErrorMessage } from '../../shared/ErrorMessage';
-import React, { ChangeEvent, useContext, useState } from 'react';
+import { ChangeEvent, useContext, useState } from 'react';
 import { PasswordStrengthBar } from './PasswordStrengthBar';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';

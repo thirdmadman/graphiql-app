@@ -55,9 +55,15 @@ export const getNewLineWIthIndents = (indentSize: number) => {
   return NEW_LINE + SPACE.repeat(indentSize);
 };
 
+let idCounter = 0;
+
 export const generateRandomID = (prefix?: string): string => {
   const timestamp = new Date().getTime();
-  const randomNum = Math.floor(Math.random() * 900) + 100;
+  // Monotonic counter keeps IDs unique when several are generated within the
+  // same millisecond (Math.random() could collide and corrupt comment
+  // restoration). The 3-digit range preserves the c_\d{13} ID shape.
+  idCounter = (idCounter + 1) % 900;
+  const randomNum = idCounter + 100;
   const ID = prefix
     ? `${prefix}_${timestamp + randomNum}`
     : (timestamp + randomNum).toString();

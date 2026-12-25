@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import type { JSX } from 'react';
 
 interface IFoldableBlockComponentProps {
   title: JSX.Element | Array<JSX.Element> | string | undefined | null;

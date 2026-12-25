@@ -6,10 +6,8 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-beforeAll(() => {
-  vi.mock('@/lib/utils/gql/fetchGraphQl', () => {
-    return { gqlFetchApi: mocks.gqlFetchApi };
-  });
+vi.mock('@/lib/utils/gql/fetchGraphQl', () => {
+  return { gqlFetchApi: mocks.gqlFetchApi };
 });
 
 const mockUrl = 'https://spacex-production.up.railway.app/';

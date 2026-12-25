@@ -1,6 +1,6 @@
 import { adminAuth } from '@/lib/firebase/firebaseAdminConfig';
 import { SignUpErrorCodes } from '@/locales/locale';
-import type { FirebaseAuthError } from '../../../../../node_modules/firebase-admin/lib/utils/error';
+import type { FirebaseAuthError } from 'firebase-admin/auth';
 import { FirebaseError } from 'firebase/app';
 import { NextRequest, NextResponse } from 'next/server';
 

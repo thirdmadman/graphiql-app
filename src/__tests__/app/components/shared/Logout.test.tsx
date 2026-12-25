@@ -13,25 +13,23 @@ const mocks = vi.hoisted(() => {
 
 vi.stubGlobal('fetch', mocks.fetch);
 
-describe('Logout page', () => {
-  beforeAll(() => {
-    vi.mock('next/navigation', async () => {
-      const actual = await vi.importActual('next/navigation');
+vi.mock('next/navigation', async () => {
+  const actual = await vi.importActual('next/navigation');
+  return {
+    ...actual,
+    useRouter() {
       return {
-        ...actual,
-        useRouter() {
-          return {
-            push: mocks.push,
-          };
-        },
+        push: mocks.push,
       };
-    });
+    },
+  };
+});
 
-    vi.mock('@/locales/useLocale', () => ({
-      useLocale: () => ({ signOutButtonText: 'Signout' }),
-    }));
-  });
+vi.mock('@/locales/useLocale', () => ({
+  useLocale: () => ({ signOutButtonText: 'Signout' }),
+}));
 
+describe('Logout page', () => {
   it('should render without failing', () => {
     const { container } = render(Logout());
     expect(container.firstElementChild).not.toBeNull();

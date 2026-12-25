@@ -11,17 +11,17 @@ const mocks = vi.hoisted(() => {
   };
 });
 
+vi.mock('next/headers', () => {
+  return {
+    cookies: mocks.cookies,
+  };
+});
+
+vi.mock('@/lib/firebase/firebaseAdminConfig', () => {
+  return { adminAuth: mocks.adminAuth() };
+});
+
 describe('getUser', () => {
-  vi.mock('next/headers', () => {
-    return {
-      cookies: mocks.cookies,
-    };
-  });
-
-  vi.mock('@/lib/firebase/firebaseAdminConfig', () => {
-    return { adminAuth: mocks.adminAuth() };
-  });
-
   it('should return null if no session present', async () => {
     mocks.cookies.mockReturnValueOnce({
       get: () => ({}),

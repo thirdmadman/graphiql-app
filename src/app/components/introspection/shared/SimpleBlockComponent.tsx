@@ -1,3 +1,5 @@
+import type { JSX } from 'react';
+
 interface ISimpleBlockComponentProps {
   title: JSX.Element | Array<JSX.Element> | string | undefined | null;
   inside?: JSX.Element | Array<JSX.Element> | string | undefined | null;

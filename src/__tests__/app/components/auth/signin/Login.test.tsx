@@ -3,36 +3,34 @@ import Login from '@/app/components/auth/signin/Login';
 import { render, screen } from '@testing-library/react';
 import { en } from '@/locales/locale';
 
-describe('Login', () => {
-  beforeAll(() => {
-    vi.mock('react', async () => {
-      const actual = await vi.importActual('react');
+vi.mock('react', async () => {
+  const actual = await vi.importActual('react');
+  return {
+    ...actual,
+    useEffect: vi.fn(),
+    useContext: vi.fn(() => ({
+      state: {
+        currentLocale: en,
+      },
+    })),
+  };
+});
+vi.mock('next/navigation', async () => {
+  const actual = await vi.importActual('next/navigation');
+  return {
+    ...actual,
+    useRouter() {
       return {
-        ...actual,
-        useEffect: vi.fn(),
-        useContext: vi.fn(() => ({
-          state: {
-            currentLocale: en,
-          },
-        })),
+        route: '/auth/sign-in',
+        pathname: '',
+        query: '',
+        asPath: '',
       };
-    });
-    vi.mock('next/navigation', async () => {
-      const actual = await vi.importActual('next/navigation');
-      return {
-        ...actual,
-        useRouter() {
-          return {
-            route: '/auth/sign-in',
-            pathname: '',
-            query: '',
-            asPath: '',
-          };
-        },
-      };
-    });
-  });
+    },
+  };
+});
 
+describe('Login', () => {
   it('should render without failing', () => {
     const { container } = render(Login());
     expect(container.firstElementChild).not.toBeNull();

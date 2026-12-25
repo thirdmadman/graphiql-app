@@ -21,7 +21,7 @@ vi.mock('next/server', async () => {
   };
 });
 
-import { isAuth, middleware } from '@/middleware';
+import { isAuth, proxy } from '@/proxy';
 
 vi.stubGlobal('fetch', fetchMock);
 
@@ -51,7 +51,7 @@ describe('middleware', () => {
 
     urlPatternExecMock.mockReturnValueOnce({ pathname: 'pathname' });
 
-    const result = await middleware(request);
+    const result = await proxy(request);
 
     expect(result.redirected).toBe(false);
   });

@@ -99,6 +99,6 @@ export const middlewareRequestReducer = (
   return NextResponse.next();
 };
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   return middlewareRequestReducer(routes, request);
 }

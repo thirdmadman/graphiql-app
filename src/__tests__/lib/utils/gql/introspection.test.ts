@@ -6,15 +6,13 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-describe('getGqlIntrospection', () => {
-  beforeAll(() => {
-    vi.mock('@/lib/utils/gql/fetchGraphQl', () => {
-      return {
-        gqlFetchApi: mocks.gqlFetchApi,
-      };
-    });
-  });
+vi.mock('@/lib/utils/gql/fetchGraphQl', () => {
+  return {
+    gqlFetchApi: mocks.gqlFetchApi,
+  };
+});
 
+describe('getGqlIntrospection', () => {
   it('should return error if no url present', async () => {
     mocks.gqlFetchApi.mockResolvedValue({ error: 'error' });
     const result = await getGqlIntrospection(undefined as unknown as string);

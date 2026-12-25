@@ -2,28 +2,26 @@ import SignIn from '@/app/auth/sign-in/page';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-describe('SignIn page', () => {
-  beforeAll(() => {
-    vi.mock('next/navigation', async () => {
-      const actual = await vi.importActual('next/navigation');
+vi.mock('next/navigation', async () => {
+  const actual = await vi.importActual('next/navigation');
+  return {
+    ...actual,
+    useRouter() {
       return {
-        ...actual,
-        useRouter() {
-          return {
-            route: '/auth/sign-in',
-            pathname: '',
-            query: '',
-            asPath: '',
-          };
-        },
+        route: '/auth/sign-in',
+        pathname: '',
+        query: '',
+        asPath: '',
       };
-    });
+    },
+  };
+});
 
-    vi.mock('@/app/components/shared/header/Header', () => ({
-      Header: () => <div>HEADER</div>,
-    }));
-  });
+vi.mock('@/app/components/shared/header/Header', () => ({
+  Header: () => <div>HEADER</div>,
+}));
 
+describe('SignIn page', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     render(SignIn());

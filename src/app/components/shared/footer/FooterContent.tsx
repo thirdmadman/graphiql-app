@@ -108,8 +108,8 @@ export function FooterContent() {
                 <Image
                   src="/images/svg/rs_school.svg"
                   width={64}
-                  height={32}
-                  style={{ width: 64, height: 32 }}
+                  height={23}
+                  style={{ width: 64, height: 23 }}
                   alt="RS School logo"
                   className="dark:invert"
                   data-testid="rss-logo"

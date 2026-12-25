@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/prefer-regexp-exec */
 'use client';
 
-import React, { useCallback, useContext, useEffect, useState } from 'react';
+import { useCallback, useContext, useEffect, useState } from 'react';
 import { ErrorMessage } from '../../shared/ErrorMessage';
 import { locale } from '@/locales/locale';
 import { localeContext } from '@/locales/localeProvider';

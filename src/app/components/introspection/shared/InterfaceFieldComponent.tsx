@@ -10,9 +10,7 @@ import { GetFieldWrapper } from './GetFieldWrapper';
 
 interface IInterfaceFieldComponentProps {
   type:
-    | IIntrospectionNamedTypeRef<IIntrospectionInterfaceType>
-    | undefined
-    | null;
+    IIntrospectionNamedTypeRef<IIntrospectionInterfaceType> | undefined | null;
   schema: IIntrospectionSchema;
 }
 

@@ -7,37 +7,35 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-describe('UrlInput', () => {
-  beforeAll(() => {
-    vi.mock('next/navigation', async () => {
-      const actual = await vi.importActual('next/navigation');
+vi.mock('next/navigation', async () => {
+  const actual = await vi.importActual('next/navigation');
+  return {
+    ...actual,
+    useRouter() {
+      return {
+        route: '/',
+        pathname: '',
+        query: '',
+        asPath: '',
+        push: mocks.push,
+      };
+    },
+    useSearchParams() {
       return {
         ...actual,
-        useRouter() {
-          return {
-            route: '/',
-            pathname: '',
-            query: '',
-            asPath: '',
-            push: mocks.push,
-          };
+        get(value: string) {
+          return value;
         },
-        useSearchParams() {
-          return {
-            ...actual,
-            get(value: string) {
-              return value;
-            },
-            entries: () => [],
-          };
-        },
-        usePathname() {
-          return 'https://main.com';
-        },
+        entries: () => [],
       };
-    });
-  });
+    },
+    usePathname() {
+      return 'https://main.com';
+    },
+  };
+});
 
+describe('UrlInput', () => {
   it('should render component and not fail', () => {
     const { container } = render(<UrlInput />);
 

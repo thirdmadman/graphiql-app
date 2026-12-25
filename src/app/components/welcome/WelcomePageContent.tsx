@@ -46,8 +46,8 @@ export function WelcomeContent({
           src="/images/svg/welcome_logo.svg"
           alt="Logo"
           width={450}
-          height={450}
-          style={{ width: 450, height: 450 }}
+          height={293}
+          style={{ width: 450, height: 293 }}
         />
         <div className="w-full flex flex-col justify-center items-end">
           <div className="min-w-full flex flex-col py-4 space-y-4 sm:items-end sm:justify-end sm:flex-row sm:space-y-0 sm:space-x-6 lg:justify-end">
@@ -169,8 +169,8 @@ export function WelcomeContent({
           src="/images/svg/welcome_project.svg"
           alt="Project"
           width={250}
-          height={250}
-          style={{ width: 250, height: 250 }}
+          height={221}
+          style={{ width: 250, height: 221 }}
         />
       </section>
       <section className="min-w-full flex flex-col items-center justify-center">

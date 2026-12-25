@@ -30,7 +30,7 @@ export function LanguageSelector() {
           className="text-center"
           key="en"
           value="en"
-          onClick={() => toggleLangEng()}
+          onPress={() => toggleLangEng()}
         >
           EN
         </SelectItem>
@@ -38,7 +38,7 @@ export function LanguageSelector() {
           className="text-center"
           key="ru"
           value="ru"
-          onClick={() => toggleLangRus()}
+          onPress={() => toggleLangRus()}
         >
           RU
         </SelectItem>

@@ -77,5 +77,8 @@
       "prettier --write",
       "eslint --fix"
     ]
+  },
+  "overrides": {
+    "jose": "^5.10.0"
   }
 }
